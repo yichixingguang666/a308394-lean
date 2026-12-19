@@ -1,0 +1,13 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release) 
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+OMAStatements/S_oeis_a308394.lean:34:8: warning: declaration uses `sorry`
+OMAReductions/R_oeis_a308394_R1.lean:43:47: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OMAReductions/R_oeis_a308394_R1.lean:43:47: warning: Unused tactic linter: `decide` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'audited_base_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+audited_base_two (N : ℕ) (pos : 0 < N) :
+  (∃ a q b, Nat.Prime q ∧ 2 < q ∧ 0 < a ∧ 0 < b ∧ N = 2 ^ a - 2 ∧ N = q ^ b - q) ↔ N = 6

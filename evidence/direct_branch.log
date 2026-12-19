@@ -1,0 +1,3 @@
+'audited_base_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+audited_base_two (N : ℕ) (pos : 0 < N) :
+  (∃ a q b, Nat.Prime q ∧ 2 < q ∧ 0 < a ∧ 0 < b ∧ N = 2 ^ a - 2 ∧ N = q ^ b - q) ↔ N = 6
