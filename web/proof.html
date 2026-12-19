@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>两种写法，一个答案 · A308394</title>
+<style>
+*{box-sizing:border-box}html{background:#09282a;color:#f6f6e9;font:clamp(14px,1.34vw,26px)/1.55 "Microsoft YaHei",sans-serif}
+body{margin:0 auto;max-width:1850px;padding:1.8vw 5vw .35vw}
+header,nav,.row,footer,aside,.calc{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{padding-bottom:1.3rem;border-bottom:1px solid #41605e}
+nav,.row{gap:.42rem;justify-content:flex-start;flex-wrap:wrap}
+header span,small,footer,.muted{color:#b0c9c2;font-size:.84rem}header span{letter-spacing:.1em;font:bold .92rem Consolas,monospace;color:#9de4bc}
+footer{border-top:1px solid #45635f;padding:.85rem 0;margin-top:1rem}
+footer a{color:#a5d7c3;text-decoration:none}footer a:hover{text-decoration:underline}
+button,label{font:inherit;color:inherit;display:inline-block;background:none;border:1px solid #72918a;padding:.48em 1.05em;border-radius:2rem;cursor:pointer}
+button:hover,label:hover{border-color:#fff1c6}button[aria-pressed=true],label{background:#a4efcb;color:#052c29;border-color:#a4efcb;font-weight:bold}
+nav button{border:none;font-size:.86rem}nav button[aria-pressed=true]{color:#aff4cd;background:#1c5049}
+h1{font-size:2.18rem;line-height:1.25;margin:1.42rem 0 .68rem;letter-spacing:.02em}
+h2{font-size:1.28rem;margin:0 0 .45em}
+p{margin:.5rem 0 1rem}
+strong{color:#ffcc84}section{min-height:29.2rem}
+.box{background:#123c3c;border:1px solid #35615a;border-radius:.7rem;padding:1.03rem 1.45rem;margin-top:1.15rem}
+.formula{font:normal 2.18rem Georgia, "Cambria Math",serif;color:#ffd397}
+sup,sub{line-height:0;font-size:.64em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem}
+.grid .box{margin:0}
+aside{justify-content:flex-start;gap:.95rem;margin-top:.7rem}
+aside small{min-width:5rem}.note{color:#bdf1d3;border-left:.17rem solid #87d8ae;padding:0 0 0 1rem;margin:1.2rem 0 .7rem}
+#answers>div{padding:.2rem 0}#answers>div+div{border-top:1px solid #3e605c;margin-top:.56rem;padding-top:.65rem}
+#answers{min-height:10.2rem;display:flex;flex-direction:column;justify-content:center}
+#answers small{color:#cde7df;font-size:1rem}
+code,pre{font:1rem/1.62 Consolas,"Cambria Math",monospace}
+pre{font-size:1.04rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:.68rem 0;color:#edf5e4}
+.mint{color:#a4efcb}
+input[type=file]{width:1px;height:1px;opacity:0;position:absolute}
+label:focus-within{outline:3px solid #ffe190}
+#res{margin-top:1.2rem}
+.big{font:normal 1.55rem/1.5 Georgia,"Cambria Math",serif;color:#ffcc84}
+button:focus-visible{outline:2px solid #e1b35d}
+@media(max-width:840px){.grid{grid-template-columns:1fr}body{padding:1rem}header,footer,aside,.calc{flex-wrap:wrap}.formula{font-size:1.68rem}nav button{padding:.4rem .6rem}section{min-height:0}}
+</style>
+<header><span>NUMBER THEORY　 /　 A308394</span><nav><button data-tab="0">01　枚举</button><button data-tab="1">02　归约</button><button data-tab="2">03　下降</button><button data-tab="3">04　核验</button></nav></header>
+<section>
+<h1>换一个素数底，还能得到同一个数吗？</h1>
+<p>取不同的素数 p 和 q，寻找正整数 <strong>N = p<sup>a</sup> − p = q<sup>b</sup> − q</strong>。先把素数限制在 31 以内。</p>
+<aside><small>底数条件</small><div class="row"><button data-case="0">任意两素数</button><button data-case="1">一个底数是 2</button><button data-case="2">两个奇素数</button></div></aside>
+<aside><small>指数范围</small><div class="row"><button data-max="4">2 至 4</button><button data-max="10">2 至 10</button><button data-max="25">2 至 25</button></div></aside>
+<div class="box" id="answers" aria-live="polite"></div>
+<p id="observation" class="note"></p>
+<small id="total"></small>
+</section>
+<section hidden>
+<h1>含底数 2 时，为什么只剩 6？</h1>
+<p>设 q 是奇素数，两个指数均为正整数。正公共值 N 同时被 2 和 q 整除，记作 N = 2qh。</p>
+<div class="box calc"><div><small>两边分别除以底数</small><p style="margin-bottom:0">令 r = a − 1，s = b − 1</p></div>
+<div class="formula">2<sup>r</sup> = qh + 1　　 q<sup>s</sup> = 2h + 1</div></div>
+<div class="row" style="margin:1.2rem 0"><button data-h="1">h = 1　取到解</button><button data-h="2">h &gt; 1　排除其他解</button></div>
+<div id="caseone"><h2>第二个等式给出 q<sup>s</sup> = 3，所以 q = 3，s = 1。</h2>
+<p>代回第一个等式，得到 2<sup>r</sup> = 4。于是 r = 2，原来的指数分别为 3 和 2。</p><div class="formula">2³ − 2 = 3² − 3 = 6</div><p class="note">h 是正整数。要证明唯一性，还要排除所有 h &gt; 1 的情形。</p></div>
+<div id="casemore" hidden><h2>上游引理给出 q ≡ 3 (mod 8)。h 为奇数，故 q<sup>s</sup> ≡ 3 (mod 4)，s 也是奇数。</h2>
+<p class="big">q<sup>2t</sup> − 2<sup>r+1</sup> = q − 2　　 <small style="font-family:Microsoft YaHei">消去 h，令 2t = s + 1。</small></p>
+<p>q = 3 时，3<sup>t</sup> − 1 与 3<sup>t</sup> + 1 都是 2 的幂，相差 2，只能是 2、4，回到 h = 1。</p>
+<p>q &gt; 3 时，若 r 为奇数，平方差的两因子中较大者已经超过 q − 2，故 r 必为偶数。</p>
+<p class="note">写 r = 2k。于是 q<sup>2t</sup> = (q − 2) · 1² + 2 · (2<sup>k</sup>)²。现在问题变成二次型能否表示这个数。</p></div>
+</section>
+<section hidden>
+<h1>每次除去 q²，仍能写成同一种形式</h1>
+<p class="formula">F<sub>q</sub>(x, y) = (q − 2)x² + 2y²</p>
+<div class="row"><button data-ex="0">算例 A　两坐标可除</button><button data-ex="1">算例 B　变换坐标</button><button data-ex="2">从算例到证明</button></div>
+<div id="example"></div>
+</section>
+<section hidden>
+<h1>核对 Lean 实际使用的公理</h1>
+<p>上游 <code>main</code> 是未解的总命题。编译时能看到 <code>sorry</code> 警告，需分别检查下列两个目标。</p>
+<div class="grid">
+<div class="box"><small>上游验算　/　PR #322003</small><h2 class="mint"><code style="font-size:1.26rem">OMA.solution</code></h2>排除 H1 中 h &gt; 1 的情形。</div>
+<div class="box"><small>本机分支测试　/　branch_test.lean</small><h2 class="mint"><code style="font-size:1.26rem">audited_base_two</code></h2>检验正公共值是 6 的充要条件。</div>
+</div>
+<div class="row" style="margin-top:1.05rem"><label for="file">读取复验日志<input type="file" id="file" accept=".txt,.log"></label><small id="path">选择包内 evidence/lean-output.txt，仅在本地读取。</small></div>
+<div id="res" class="box" role="status">这里读取已有的 Lean 编译输出。需要重新编译时，请按仓库 README 的复验步骤运行。</div>
+<p class="note" id="conclusion">含 2 的分支已证明。两个奇素数底的 H2 仍未在本项目中解决。</p>
+</section>
+<footer><span>赵庆涵　 /　 数学科研　 ·　 Lean 4</span><a href="https://github.com/yichixingguang666/a308394-lean">查看源码　↗</a><a href="https://github.com/lefttosolve2/open-math-agents/actions/runs/50484255493/job/155772764775">官方验算　↗</a><span>数学依据　 /　 Scott 1993 · 定理 3</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+let mode=0,limit=10;
+const prime=p=>{for(let d=2;d*d<=p;d++)if(p%d===0)return false;return p>1};
+function calc(){
+ const seen=new Map(),vals=[];let count=0;
+ for(let p=2;p<=31;p++)if(prime(p))for(let a=2;a<=limit;a++){
+  const v=BigInt(p)**BigInt(a)-BigInt(p),old=seen.get(v)||[];count++;
+  for(let [q,b] of old)if(q!==p&&(!mode||(mode===1?q===2:q!==2)))vals.push([q,b,p,a,v]);
+  old.push([p,a]);seen.set(v,old)
+ }
+ $('answers').innerHTML=vals.map(([p,a,q,b,v])=>'<div class="calc"><div class="formula">'+p+'<sup>'+a+'</sup> − '+p+' = '+q+'<sup>'+b+'</sup> − '+q+' = '+v+'</div><small>'+(p===2?'含底数 2　/　本项目':'两个奇素数　/　H2')+'</small></div>').join('')||'<p>这个范围内没有相等的正值。</p>';
+ $('total').textContent='本次计算了 '+count+' 个底数与指数组合，筛出 '+vals.length+' 对。用 BigInt 做精确运算。';
+ $('observation').textContent=mode===1?'即使把指数上限提高，有限枚举也不能证明唯一性。接下来把指数限制去掉。':limit<7?'2184 的一种写法需要指数 7，超出了这里的上限。':'2184 的两个底数都是奇素数。把条件改成“一个底数是 2”，看哪一项会留下来。';
+}
+function descent(j){
+ if(j===2){$('example').innerHTML='<div class="box"><h2>一般情形　 /　 q &gt; 3 为素数</h2><p>若 F<sub>q</sub>(x,y) = q²n，则 q 整除 (y − x)(y + x)。可取 b = ±y 使 b = x + qz，代回可得 q 整除 x(x + 4z)。</p><p>若 q 整除 x，取 u = x/q，得 F<sub>q</sub>(u, u + z) = n。否则取 w = (x + 4z)/q，得 F<sub>q</sub>(w, z − w) = n。</p></div><p class="big">q<sup>2t</sup> → q<sup>2t−2</sup> → ··· → 1</p><p class="note">反复下降会要求 F<sub>q</sub> 表示 1。x = 0 时值为偶数，x ≠ 0 时值至少是 q − 2 ≥ 3，矛盾。</p>';return}
+ const q=11,x=j?4:11,y=j?7:11,F=(x,y)=>9*x*x+2*y*y,b=(y-x)%q===0?y:-y,z=(b-x)/q,w=(x+4*z)/q,u=x%q?w:x/q,v=x%q?z-w:u+z;
+ if(![u,v].every(Number.isInteger)||F(x,y)!==q*q*F(u,v))throw Error('descent');
+ $('example').innerHTML='<div class="box"><small>仅演示下降引理，取 q = 11</small><div class="calc" style="margin:.8rem 0"><span class="formula">F₁₁('+x+', '+y+') = '+F(x,y)+'</span><strong>÷ 11²　→</strong><span class="formula">F₁₁('+u+', '+v+') = '+F(u,v)+'</span></div><p>'+(j?'取 b = −7 = 4 + 11 × (−1)，得到 z = −1。再算 w = (4 + 4z)/11 = 0。':'两个坐标都能被 11 整除，分别除以 11，二次型的值便除以 11²。')+'</p></div><p class="note">'+(j?'虽然 4 和 7 都不能被 11 整除，新的整数坐标 (w, z − w) 仍给出所需的商。':'下一例中两个坐标都不能直接除以 11。')+'</p><small>这两个算例只演示如何得到商，并非原方程的新解。</small>';
+}
+function choose(kind,value){
+ for(const button of document.querySelectorAll('[data-'+kind+']'))button.setAttribute('aria-pressed',+button.dataset[kind]===value);
+ if(kind==='tab'){document.querySelectorAll('section').forEach((el,i)=>el.hidden=i!==value);window.scrollTo(0,0)}
+ if(kind==='case'){mode=value;calc()}
+ if(kind==='max'){limit=value;calc()}
+ if(kind==='h'){$('caseone').hidden=value!==1;$('casemore').hidden=value===1}
+ if(kind==='ex')descent(value)
+}
+for(const [kind,value] of Object.entries({tab:0,case:0,max:10,h:1,ex:0})){
+ for(const btn of document.querySelectorAll('[data-'+kind+']'))btn.onclick=()=>choose(kind,+btn.dataset[kind]);choose(kind,value);
+}
+$('file').onchange=async e=>{
+ const f=e.target.files[0]; if(!f)return;
+ $('path').textContent=f.name+'　/　日志比对，未重新编译';
+ $('res').textContent='';
+ if(f.size>4000000){$('res').textContent='请选择小于 4 MB 的纯文本日志。';return;}
+ const lines=(await f.text()).split(/[\r\n]+/);
+ let ok=true;
+ for(const name of ['OMA.solution','audited_base_two']){
+  const prefix="'"+name+"' depends on axioms: ",hits=lines.filter(l=>l.startsWith(prefix));
+  const line=document.createElement('pre');
+  line.textContent=hits.length===1?hits[0]:name+'　/　缺失或重复，无法核对';
+  const item=hits.length===1&&hits[0].slice(prefix.length).match(/^\[([^\]]+)\]$/);
+  const good=item&&item[1].split(',').map(s=>s.trim()).sort().join(',')==='Classical.choice,Quot.sound,propext';
+  if(!good)ok=false;
+  $('res').appendChild(line);
+ }
+ const result=document.createElement('strong'); result.textContent=ok?'两条日志均只列出允许的三条公理，未列出 sorryAx。':'输出缺失或公理集合不同，请核对原日志。';
+ $('res').appendChild(result);
+};
+</script></html>

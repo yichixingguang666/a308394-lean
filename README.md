@@ -6,7 +6,20 @@
 
 若 q 为奇素数、a 和 b 为正整数，等式两侧的公共值 N 为正，则 **N = 6**。反过来，2³ − 2 = 3² − 3 = 6。正值条件不可省略，因为一次幂会给出 0。2184 = 3⁷ − 3 = 13³ − 13 涉及两个奇素数底，超出本次证明范围。
 
-[下载完整 ZIP](https://raw.githubusercontent.com/yichixingguang666/a308394-lean/main/downloads/A308394-Lean.zip) · [四页项目介绍](project.pdf) · [完整数学说明](gallery/4_详细说明.md) · [Lean 主证明](proofs/oeis-a308394.R1.H1.lean) · [分支测试](branch_test.lean) · [本机复验输出](evidence/lean-output.txt)
+[下载完整 ZIP](https://raw.githubusercontent.com/yichixingguang666/a308394-lean/main/downloads/A308394-Lean.zip) · [一页案例卡](gallery/case-card.pdf) · [四页项目介绍](project.pdf) · [完整数学说明](gallery/4_详细说明.md) · [Lean 主证明](proofs/oeis-a308394.R1.H1.lean) · [分支测试](branch_test.lean) · [本机复验输出](evidence/lean-output.txt)
+
+### 1 分 51 秒交互演示
+
+[播放或下载 MP4](https://raw.githubusercontent.com/yichixingguang666/a308394-lean/main/media/Proof-demo.mp4) · [浏览器演示源码](web/proof.html)
+
+下载 ZIP 并解压，双击 `web/proof.html`。录屏通过 Playwright 在本机浏览器连续操作，未剪辑、无解说。枚举和下降算例由网页即时计算，最后一节读取的是本机先前复验生成的原始日志。视频没有现场重编 Lean，也不代表 AStudio 的会话记录。
+
+| 约略位置 | 可操作内容 |
+| --- | --- |
+| 00:00 | 切换底数条件和指数上限，对照 6 与 2184 |
+| 00:30 | 将正公共值写作 2qh，分开 h = 1 与 h > 1 |
+| 00:55 | 用 q = 11 的两组坐标检验二次型下降 |
+| 01:30 | 选择包内 `evidence/lean-output.txt`，逐条比对两条目标的公理 |
 
 ![从原方程到二次型下降](media/Descent.png)
 
